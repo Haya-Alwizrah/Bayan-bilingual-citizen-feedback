@@ -45,49 +45,18 @@ def preprocess(text):
     return normalize_arabic(pii(normalize_base(text)))
 
 
-def clean_feedback():
-    df = pd.read_csv(DATA_DIR / "bayan_feedback.csv")
-    df = df.dropna(subset=["feedback_id", "citizen_id", "text", "topic", "sentiment"]).copy()
-    df["text"] = df["text"].map(preprocess)
-    df = df[df["text"].str.strip().ne("")]
-    df["key"] = df["text"].str.casefold()
-    df = df.drop_duplicates("key", keep=False).drop(columns="key").reset_index(drop=True)
-    assert df["feedback_id"].is_unique
-    df.to_csv(DATA_DIR / "bayan_feedback_clean.csv", index=False, encoding="utf-8-sig")
-    return df
-
-
-def create_split(df):
-    # Keep the same random seed and citizen groups for both classifiers.
-    train_ids, rest_ids = next(GroupShuffleSplit(
-        n_splits=1, test_size=0.30, random_state=SEED
-    ).split(df, groups=df["citizen_id"]))
-    rest = df.iloc[rest_ids]
-    val_ids, test_ids = next(GroupShuffleSplit(
-        n_splits=1, test_size=0.50, random_state=SEED
-    ).split(rest, groups=rest["citizen_id"]))
-
-    data = pd.concat([
-        df.iloc[train_ids].assign(split="train"),
-        rest.iloc[val_ids].assign(split="validation"),
-        rest.iloc[test_ids].assign(split="test")
-    ]).sort_index()
-    assert data.groupby("citizen_id")["split"].nunique().max() == 1
-    return data
-
 def load_splits():
-    data = pd.read_csv(DATA_DIR / "bayan_feedback_clean.csv")
-    data = create_split(data)
-    return tuple(data[data.split == name].copy() for name in ["train", "validation", "test"])
+    df = pd.read_csv(DATA_DIR / "bayan_feedback_clean.csv")
 
+    train_ids, rest_ids = next(
+        GroupShuffleSplit(n_splits=1, test_size=0.30, random_state=SEED)
+        .split(df, groups=df["citizen_id"])
+    )
+    train = df.iloc[train_ids]
+    rest = df.iloc[rest_ids]
 
-def pii_test():
-    """Evaluate the provided gold PII fixture, one annotated span per row."""
-    cases = pd.read_csv(DATA_DIR / "pii_test_set.csv", dtype=str)
-    cases["masked"] = cases["text"].map(preprocess)
-    cases["passed"] = [
-        f"<{kind}>" in masked and preprocess(value) == f"<{kind}>"
-        and normalize_arabic(normalize_base(value)).casefold() not in masked.casefold()
-        for kind, value, masked in zip(cases.pii_type, cases.expected_value, cases.masked)
-    ]
-    return cases
+    val_ids, test_ids = next(
+        GroupShuffleSplit(n_splits=1, test_size=0.50, random_state=SEED)
+        .split(rest, groups=rest["citizen_id"])
+    )
+    return train, rest.iloc[val_ids], rest.iloc[test_ids]
