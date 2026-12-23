@@ -2,7 +2,7 @@
 
 Bayan is an Arabic–English NLP project developed for the SDAIA Academy *Natural Language Processing with Transformers* course. It converts unstructured citizen feedback into structured information, protects personal information, identifies the topic and sentiment, extracts named entities, and retrieves similar historical cases. It also provides extractive question answering on service-document contexts.
 
-**SDAIA Academy GitHub repository:** [Add the official SDAIA Academy GitHub link here]
+**SDAIA Academy GitHub repository:** [official SDAIA Academy GitHub](https://github.com/SDAIAAcademy)
 
 ## Problem and objective
 
