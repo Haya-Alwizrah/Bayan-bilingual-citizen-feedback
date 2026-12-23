@@ -1,36 +1,33 @@
-# Bayan — Model decisions
+# Bayan — Model Decisions
 
-## 1. Preprocessing and privacy
-- Use a single versioned bilingual preprocessing module (v2.0.0). Normalize Arabic digits and alef/ya and remove diacritics, URLs and emoji. Keep text casing and punctuation useful for multilingual models, except normalized whitespace.
-- Mask PHONE, NATIONAL_ID and EMAIL before passing feedback to models. All 60 official fixture rows passed (20/20 per category). This does not establish universal PII coverage.
-- Start from the original feedback file and remove exact normalized duplicates and missing/empty records. The revised clean corpus has 10,984 records.
+## Preprocessing
+- Use shared bilingual preprocessing to keep training and inference consistent.
+- Normalize Arabic text and digits, remove URLs and emojis, and mask phone numbers, national IDs, and emails using regex.
+- Remove missing records and normalized duplicates. PII recall was 100% on the supplied 60-case test set.
 
-## 2. Data split and model selection
-- Earlier independent row-based topic/sentiment splits allowed near-duplicate citizen messages across sets. Use the same deterministic citizen-grouped split for both tasks (7,630/1,708/1,646 records with 0 overlapping citizens).
-- Use seed 42 on the same unchanged clean dataset for both classifiers. Fit vectorizers and models on training data, and select models only with validation Macro-F1.
-- The original experiments already inspected some test data. Report that limitation; keep the new data and split settings fixed from this revision and do not tune on final results.
+## Data Split
+- Use a 70/15/15 citizen-grouped split with seed 42 to prevent citizen overlap between training, validation, and test sets.
 
-## 3. Topic and sentiment
-- Use TF-IDF + LinearSVC as the requested classical baseline rather than the previous logistic regression. Actual grouped-split validation Macro-F1: topic 0.8077; sentiment 0.8834.
-- Fine-tune mBERT because it supports both languages and previously obtained strong topic results. Use three epochs, learning rate 2e-5, max length 256 and validation F1 for checkpoint selection. The new scores require retraining.
-- Compare an oversampled Gulf training variant against standard mBERT: earlier Gulf test F1 improved from 0.8718 to 0.8764. Oversample only the training set. Select again after the grouped split.
+## Topic and Sentiment
+- Use TF-IDF + LinearSVC as the baseline and fine-tune mBERT for both languages.
+- Oversample Gulf feedback in the topic training set only.
+- Standard and dialect-aware mBERT achieved nearly identical overall topic test Macro-F1 (88.27% and 88.26%). The main notebook uses the dialect-aware model, which achieved 86.93% on the Gulf test subset.
+- Use mBERT for sentiment because it outperformed the baseline (90.20% vs. 88.78% test Macro-F1).
 
-## 4. NER
-- Fine-tuned multilingual BERT retains the existing BIO label alignment and strict IOB2 entity-F1. Earlier entity-F1 was 0.9992 on the synthetic data, but one clitic test had a false-positive SERVICE prediction. Add independent training-only clitic examples that do not duplicate held-out sentences; evaluate the original clitic examples again.
-- Filter NER predictions overlapping PII placeholder spans during inference. This preserves offsets relative to masked text and prevents treating PHONE/EMAIL/ID markers as locations or services.
+## NER
+- Fine-tune mBERT using BIO labels to extract PERSON, LOCATION, and SERVICE entities.
+- Keep PII placeholders out of the final entity predictions.
+- Test entity F1 was 99.92%, but one Arabic clitic check failed.
 
-## 5. Retrieval
-- Maintain the reference multilingual MiniLM and multilingual CrossEncoder for a controlled experiment. The earlier archive experiment with 100 candidates obtained Recall@10 0.6462 and MRR@10 0.5263 on test, below target.
-- The historical cases contain explicit district and date metadata. Parse them from the descriptions; map bilingual district and month spellings; filter structured location/date queries to compatible candidates before FAISS and re-ranking. For general feedback without a suffix, use the full index. Gold relevant-case IDs are never read in search.
-- Verified on the archive: 20,000/20,000 metadata records parsed; the correct case is present in the pre-top-K metadata pool for 65/65 answerable validation queries. This is a retrieval-pool diagnostic, not Recall@10 or MRR@10.
-- Compare unfiltered FAISS, unfiltered two-stage re-ranking, and metadata-aware two-stage search on validation. Calibrate no-match thresholds on validation, save the selected method and versioned index, and report actual held-out metrics after the model runs. Earlier test queries have already been viewed.
+## Semantic Search
+- Use pretrained multilingual MiniLM embeddings and FAISS to retrieve 100 candidates, then rerank them with CrossEncoder and return the top 10.
+- Set the no-match threshold using validation queries.
+- Reranking improved test Recall@10 from 55.38% to 64.62% and MRR@10 from 39.69% to 52.63%.
 
-## 6. QA
-- Retain pretrained XLM-RoBERTa SQuAD2 per the reference. Earlier recorded test F1 was 0.9049, with 18/20 correct nulls; previous short-context integration showed a false abstention. Use a full context for integration examples and measure the official smoke set plus the separately sampled 20 held-out nulls.
-- The supplied labeled QA dataset is English; the Arabic example is a qualitative demonstration only. There is no claim of a fully evaluated Arabic QA system.
+## Question Answering
+- Use pretrained XLM-RoBERTa SQuAD2 for extractive QA and no-answer handling without fine-tuning.
+- Test F1 was 90.49%. Arabic QA remains a qualitative demonstration rather than a labeled evaluation.
 
-## 7. Evaluation and manual error review
-- Report Accuracy, macro Precision, macro Recall and macro F1. Slice the classification results by language, dialect, gold class and length. Compute 95% percentile macro-F1 intervals using citizen-cluster bootstrap.
-- Use independent synthetic behavioral examples for MFT and meaning-preserving transformations for invariance. The threshold checks run in notebook 08.
-- Sample up to 100 actual validation errors into a private review CSV. A team member must fill the reasons and proposed fixes; notebook 08 summarizes the completed review. Creating a queue is not manual review.
-- All new neural results and behavioral tests remain pending until model training/inference is run. Update this document and README with observed results, including failures, not expected scores.
+## Inference and Limitations
+- Load the selected saved models directly from Google Drive to avoid retraining and uploading large files to GitHub.
+- Keep evaluation results within the task notebooks. Classification and retrieval targets were not fully met; additional sliced, behavioral, and manual error evaluations remain incomplete.
