@@ -1,0 +1,122 @@
+[
+  {
+    "id": "QA0001",
+    "question": "What is the refund processing fee?",
+    "context": "Refund requests are reviewed within five business days. Duplicate charges should be reported with the invoice reference. Approved refunds are returned to the original payment card within ten days. A late fee is waived once if the bill is paid within 48 hours of the due date. Payment receipts can be downloaded from the billing page for twelve months. Billing disputes must be filed within 30 days of the invoice date.",
+    "title": "Billing",
+    "answers_text": "[]",
+    "answers_start": "[]",
+    "is_impossible": true,
+    "doc_id": "D1"
+  },
+  {
+    "id": "QA0002",
+    "question": "Which browser is recommended?",
+    "context": "Save the portal error reference and retry after checking the service status page. Uploaded documents must be PDF or JPG and smaller than 10 MB. The service status page is updated every 15 minutes. Planned maintenance takes place on Fridays between 2 AM and 4 AM. Sessions expire automatically after 20 minutes of inactivity. Support tickets for portal problems are answered within two working days.",
+    "title": "Digital services",
+    "answers_text": "[]",
+    "answers_start": "[]",
+    "is_impossible": true,
+    "doc_id": "D2"
+  },
+  {
+    "id": "QA0003",
+    "question": "Can I use fingerprint login?",
+    "context": "Verification codes expire after ten minutes. Users can reset passwords using the registered email or mobile number. Accounts are locked for 30 minutes after five failed login attempts. Changing the registered mobile number requires a national ID check at a service centre. Passwords must contain at least eight characters including one number. Suspended accounts are reviewed within three working days.",
+    "title": "Account access",
+    "answers_text": "[]",
+    "answers_start": "[]",
+    "is_impossible": true,
+    "doc_id": "D3"
+  },
+  {
+    "id": "QA0004",
+    "question": "How long does a refund review take?",
+    "context": "Refund requests are reviewed within five business days. Duplicate charges should be reported with the invoice reference. Approved refunds are returned to the original payment card within ten days. A late fee is waived once if the bill is paid within 48 hours of the due date. Payment receipts can be downloaded from the billing page for twelve months. Billing disputes must be filed within 30 days of the invoice date.",
+    "title": "Billing",
+    "answers_text": "[\"five business days\"]",
+    "answers_start": "[36]",
+    "is_impossible": false,
+    "doc_id": "D1"
+  },
+  {
+    "id": "QA0005",
+    "question": "What should be saved when the portal shows an error?",
+    "context": "Save the portal error reference and retry after checking the service status page. Uploaded documents must be PDF or JPG and smaller than 10 MB. The service status page is updated every 15 minutes. Planned maintenance takes place on Fridays between 2 AM and 4 AM. Sessions expire automatically after 20 minutes of inactivity. Support tickets for portal problems are answered within two working days.",
+    "title": "Digital services",
+    "answers_text": "[\"the portal error reference\"]",
+    "answers_start": "[5]",
+    "is_impossible": false,
+    "doc_id": "D2"
+  },
+  {
+    "id": "QA0006",
+    "question": "How can users reset passwords?",
+    "context": "Verification codes expire after ten minutes. Users can reset passwords using the registered email or mobile number. Accounts are locked for 30 minutes after five failed login attempts. Changing the registered mobile number requires a national ID check at a service centre. Passwords must contain at least eight characters including one number. Suspended accounts are reviewed within three working days.",
+    "title": "Account access",
+    "answers_text": "[\"using the registered email or mobile number\"]",
+    "answers_start": "[71]",
+    "is_impossible": false,
+    "doc_id": "D3"
+  },
+  {
+    "id": "QA0007",
+    "question": "How early should visitors arrive?",
+    "context": "Appointments can be changed through the booking portal up to 24 hours before the scheduled time. Visitors should arrive 15 minutes before their appointment. Missing two appointments in a row blocks new bookings for 14 days. Reminders are sent by SMS 24 hours and 2 hours before the visit. Each booking covers one person, so group visits need a separate booking for each person. Walk-in visits are accepted only when slots remain unused.",
+    "title": "Appointments",
+    "answers_text": "[\"15 minutes before their appointment\"]",
+    "answers_start": "[120]",
+    "is_impossible": false,
+    "doc_id": "D4"
+  },
+  {
+    "id": "QA0008",
+    "question": "How long does a building permit decision normally take?",
+    "context": "Permit applications require a valid identity number and a complete address. Applicants can track status using the reference number. Building permits are normally decided within 15 working days. Commercial licences must be renewed 30 days before expiry. Rejected applications can be appealed once within 14 days. Incomplete applications are closed after 60 days without a response.",
+    "title": "Permits",
+    "answers_text": "[\"15 working days\"]",
+    "answers_start": "[177]",
+    "is_impossible": false,
+    "doc_id": "D5"
+  },
+  {
+    "id": "QA0009",
+    "question": "Where can transport cards be topped up?",
+    "context": "Report overcrowding with the stop name and approximate time. Bus timetables are updated on the first day of every month. Transport cards can be topped up at any station machine or in the app. Lost transport cards can be blocked through the app within minutes. Delay compensation requests must be filed within seven days of the trip. The last evening metro departs at 11:30 PM on weekdays.",
+    "title": "Transport",
+    "answers_text": "[\"any station machine or in the app\"]",
+    "answers_start": "[157]",
+    "is_impossible": false,
+    "doc_id": "D6"
+  },
+  {
+    "id": "QA0010",
+    "question": "Who must remove construction debris?",
+    "context": "Report missed waste collection with the street and collection date. Household waste is collected three times per week. Bulky items are collected free of charge when booked 48 hours in advance. Construction debris must be removed by a licensed contractor. Overflowing bins reported before noon are emptied the same day. Recycling containers are emptied every Wednesday.",
+    "title": "Waste",
+    "answers_text": "[\"a licensed contractor\"]",
+    "answers_start": "[232]",
+    "is_impossible": false,
+    "doc_id": "D7"
+  },
+  {
+    "id": "QA0011",
+    "question": "When can customers request a water tanker?",
+    "context": "Report service interruptions with district, street, and approximate start time. Planned water interruptions are announced 48 hours in advance by SMS. Emergency repair crews arrive within four hours of a confirmed outage. Customers can request a water tanker when supply is cut for more than 12 hours. Power restoration estimates are shown on the outage map. Claims for outages longer than 24 hours can be submitted within 10 days.",
+    "title": "Utilities",
+    "answers_text": "[\"when supply is cut for more than 12 hours\"]",
+    "answers_start": "[258]",
+    "is_impossible": false,
+    "doc_id": "D8"
+  },
+  {
+    "id": "QA0012",
+    "question": "For how long can payment receipts be downloaded?",
+    "context": "Refund requests are reviewed within five business days. Duplicate charges should be reported with the invoice reference. Approved refunds are returned to the original payment card within ten days. A late fee is waived once if the bill is paid within 48 hours of the due date. Payment receipts can be downloaded from the billing page for twelve months. Billing disputes must be filed within 30 days of the invoice date.",
+    "title": "Billing",
+    "answers_text": "[\"twelve months\"]",
+    "answers_start": "[337]",
+    "is_impossible": false,
+    "doc_id": "D1"
+  }
+]
